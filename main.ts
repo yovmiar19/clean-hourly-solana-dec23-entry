@@ -29,6 +29,8 @@ let pendingBuys: { symbol: string; fraction: number }[] = [];
 function score(closes: number[]): number | null {
   if (closes.length < MIN_HISTORY) return null;
   const last = closes[closes.length - 1]!;
+  // A zero or missing close would poison every return below; sit it out.
+  if (!(last > 0) || !(closes[closes.length - 13]! > 0)) return null;
   const ret6 = last / closes[closes.length - 7]! - 1;
   const ret12 = last / closes[closes.length - 13]! - 1;
   const window = closes.slice(-24);
